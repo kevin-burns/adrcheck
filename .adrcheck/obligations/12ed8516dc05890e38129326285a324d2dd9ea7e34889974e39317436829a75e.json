@@ -1,0 +1,133 @@
+[
+ {
+  "id": "ADR-7/1",
+  "adr_number": 7,
+  "kind": "MUST",
+  "text": "classify() must turn a judge's CONFLICT into ADR-OVERTAKEN when the contradiction can be shown at the parent commit (anchor already absent, cited line already present elsewhere, or removed anchor referenced only by its own definition).",
+  "quote": "`classify()` in `src/adrcheck/domain/overtaken.py` turns a judge's CONFLICT into ADR-OVERTAKEN when the contradiction can be shown at the parent commit",
+  "checkability": "structural",
+  "mandates": [
+   "classify",
+   "src/adrcheck/domain/overtaken.py"
+  ],
+  "forbids": []
+ },
+ {
+  "id": "ADR-7/2",
+  "adr_number": 7,
+  "kind": "MUST",
+  "text": "Use the RepoReader.contains() probe against the parent ref to decide whether a named anchor the ADR mandates was already absent.",
+  "quote": "`contains()` for an anchor",
+  "checkability": "structural",
+  "mandates": [
+   "contains",
+   "RepoReader"
+  ],
+  "forbids": []
+ },
+ {
+  "id": "ADR-7/3",
+  "adr_number": 7,
+  "kind": "MUST",
+  "text": "Use the RepoReader.has_line() probe to test whether the cited line already existed at the parent as a whole line, not as a substring of a longer line or a string literal.",
+  "quote": "`has_line()` for the cited line as a whole line, because a substring hit inside a longer line or a string literal is not the same line",
+  "checkability": "structural",
+  "mandates": [
+   "has_line",
+   "RepoReader"
+  ],
+  "forbids": []
+ },
+ {
+  "id": "ADR-7/4",
+  "adr_number": 7,
+  "kind": "MUST",
+  "text": "Use the RepoReader.occurrences() probe to count references to a removed named anchor at the parent commit, to decide whether anything but its own definition referenced it.",
+  "quote": "`occurrences()` for the callers",
+  "checkability": "structural",
+  "mandates": [
+   "occurrences",
+   "RepoReader"
+  ],
+  "forbids": []
+ },
+ {
+  "id": "ADR-7/5",
+  "adr_number": 7,
+  "kind": "MUST_NOT",
+  "text": "has_line() must not treat a substring match inside a longer line or a string literal as the cited line existing.",
+  "quote": "a substring hit inside a longer line or a string literal is not the same line",
+  "checkability": "mechanical",
+  "mandates": [],
+  "forbids": []
+ },
+ {
+  "id": "ADR-7/6",
+  "adr_number": 7,
+  "kind": "MUST",
+  "text": "classify() must use the occurrences() count to settle a judge's UNCLEAR verdict about a removed line (turning it into ADR-OVERTAKEN when the removed name had no callers at the parent).",
+  "quote": "The third probe also settles a judge's UNCLEAR about a removed line",
+  "checkability": "structural",
+  "mandates": [
+   "classify",
+   "occurrences"
+  ],
+  "forbids": []
+ },
+ {
+  "id": "ADR-7/7",
+  "adr_number": 7,
+  "kind": "MUST_NOT",
+  "text": "No probe may change a judge's COMPLIANT verdict.",
+  "quote": "A COMPLIANT verdict is never changed by any probe.",
+  "checkability": "structural",
+  "mandates": [],
+  "forbids": []
+ },
+ {
+  "id": "ADR-7/8",
+  "adr_number": 7,
+  "kind": "MUST_NOT",
+  "text": "An ADR-OVERTAKEN result must never cause the build to fail.",
+  "quote": "ADR-OVERTAKEN never fails the build.",
+  "checkability": "structural",
+  "mandates": [],
+  "forbids": []
+ },
+ {
+  "id": "ADR-7/9",
+  "adr_number": 7,
+  "kind": "MUST",
+  "text": "The occurrence count must be a whole-identifier match over the parent's code text, so a definition alone counts as one occurrence.",
+  "quote": "the occurrence count is a whole-identifier match over the parent's code text, so a definition alone counts as one",
+  "checkability": "mechanical",
+  "mandates": [
+   "occurrences"
+  ],
+  "forbids": []
+ },
+ {
+  "id": "ADR-7/10",
+  "adr_number": 7,
+  "kind": "MUST",
+  "text": "A qualified call `module.name(...)` must be counted as a reference by the occurrence probe.",
+  "quote": "a qualified call `module.name(...)` is a reference",
+  "checkability": "mechanical",
+  "mandates": [
+   "occurrences"
+  ],
+  "forbids": []
+ },
+ {
+  "id": "ADR-7/11",
+  "adr_number": 7,
+  "kind": "MUST_NOT",
+  "text": "A test file must not be counted as a caller by the occurrence probe.",
+  "quote": "a test file is not a caller",
+  "checkability": "structural",
+  "mandates": [
+   "occurrences"
+  ],
+  "forbids": []
+ }
+]
