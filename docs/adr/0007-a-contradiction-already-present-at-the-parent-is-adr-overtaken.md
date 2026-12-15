@@ -29,4 +29,6 @@ is never changed by any probe. ADR-OVERTAKEN never fails the build.
 The author of a change is not blamed for history, and deleting dead code is not breaking a decision:
 the decision had already been left behind. The probes are cheap and deterministic; the occurrence
 count is a whole-identifier match over the parent's code text, so a definition alone counts as one.
-Amended 2026-11-08 for the third probe (bead adrcheck-ihg).
+Amended 2026-11-08 for the third probe (bead adrcheck-ihg). Amended 2026-12-15 (bead adrcheck-2nj): a
+qualified call `module.name(...)` is a reference, and a test file is not a caller; job-search 614a20d's
+importer was called only by its own tests, and the probe had reached the right verdict for the wrong reason.
