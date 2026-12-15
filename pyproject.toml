@@ -1,6 +1,6 @@
 [project]
 name = "adrcheck"
-version = "0.1.0"
+version = "0.2.0"
 description = "Checks code changes against architecture decision records, both directions, and publishes its false-alarm rate"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
