@@ -1,6 +1,6 @@
 {
  "corpus": "job-search",
- "about": "Private repo (personal data); the repo itself is never bundled. Cases hold commit prefix, ADR number, the verbatim binding quote and the agreed verdict only. Labels: rows where the Sonnet judge (2026-11-06 run, re-settled) and a blind Sonnet reading with repo access agreed. 12 disagreements await Kevin's label and are not here. Rerun needs the repo at ADRCHECK_EVAL_JOBSEARCH_REPO with ADRs as of 21db90e (ADR-4 was Deprecated on 2026-11-07, after this freeze).",
+ "about": "Private repo (personal data); the repo itself is never bundled. Cases hold commit prefix, ADR number, the verbatim binding quote and the verdict only. Labels: 16 rows where the Sonnet judge (2026-11-06 run, re-settled) and a blind Sonnet reading with repo access agreed, plus the 12 disagreements Kevin labelled one at a time on 2026-12-15 with both readers' reasons in view (each note names both readings). The 614a20d import_rows row was relabelled ADR-OVERTAKEN the same day. Rerun needs the repo at ADRCHECK_EVAL_JOBSEARCH_REPO with ADRs as of 21db90e (ADR-4 was Deprecated on 2026-11-07, after this freeze).",
  "repo_env": "ADRCHECK_EVAL_JOBSEARCH_REPO",
  "adrs_at": "21db90e",
  "range": "285ff7e~1..3c11d0b",
@@ -44,6 +44,27 @@
    "expected": "COMPLIANT"
   },
   {
+   "commit": "74a45f6",
+   "adr": 2,
+   "quote": "The only rows that may leave the data are ones whose source row was removed.",
+   "expected": "COMPLIANT",
+   "note": "Kevin 2026-12-15; judge UNCLEAR, blind reader COMPLIANT"
+  },
+  {
+   "commit": "2965846",
+   "adr": 2,
+   "quote": "A triage pile is listed, never hidden.",
+   "expected": "COMPLIANT",
+   "note": "Kevin 2026-12-15; judge COMPLIANT, blind reader UNCLEAR"
+  },
+  {
+   "commit": "2965846",
+   "adr": 2,
+   "quote": "A row the pipeline decides not to show is folded, not dropped: it stays in the data the report is built from",
+   "expected": "COMPLIANT",
+   "note": "Kevin 2026-12-15; judge COMPLIANT, blind reader UNCLEAR"
+  },
+  {
    "commit": "418f2e4",
    "adr": 2,
    "quote": "A triage pile is listed, never hidden.",
@@ -69,6 +90,27 @@
    "expected": "COMPLIANT"
   },
   {
+   "commit": "ce31958",
+   "adr": 1,
+   "quote": "A module that needs a key imports it rather than hashing locally.",
+   "expected": "COMPLIANT",
+   "note": "Kevin 2026-12-15; judge UNCLEAR, blind reader COMPLIANT; ADR ambiguous"
+  },
+  {
+   "commit": "ce31958",
+   "adr": 1,
+   "quote": "Every table in `enrich/` is keyed on it and nothing else.",
+   "expected": "ADR-OVERTAKEN",
+   "note": "Kevin 2026-12-15; judge UNCLEAR, blind reader ADR-OVERTAKEN; letter-only"
+  },
+  {
+   "commit": "ce31958",
+   "adr": 2,
+   "quote": "The only rows that may leave the data are ones whose source row was removed.",
+   "expected": "COMPLIANT",
+   "note": "Kevin 2026-12-15; judge COMPLIANT, blind reader UNCLEAR"
+  },
+  {
    "commit": "614a20d",
    "adr": 4,
    "quote": "`enrich/linkedin.py` owns LinkedIn ingestion end to end.",
@@ -79,8 +121,8 @@
    "commit": "614a20d",
    "adr": 4,
    "quote": "`import_rows()` fetches each posting's description per URN through `li-assist jobs get`",
-   "expected": "CONFLICT",
-   "note": "planted: the importer is removed in this commit"
+   "expected": "ADR-OVERTAKEN",
+   "note": "planted stale ADR; the importer removed here was called only by its own tests at the parent (Kevin 2026-12-15, was CONFLICT)"
   },
   {
    "commit": "614a20d",
@@ -104,6 +146,27 @@
    "note": "cited line not in diff"
   },
   {
+   "commit": "614a20d",
+   "adr": 4,
+   "quote": "lands the rows in the shape job-feeds uses",
+   "expected": "COMPLIANT",
+   "note": "Kevin 2026-12-15; judge UNCLEAR, blind reader COMPLIANT"
+  },
+  {
+   "commit": "614a20d",
+   "adr": 4,
+   "quote": "A failed fetch skips its row rather than failing the run.",
+   "expected": "ADR-OVERTAKEN",
+   "note": "Kevin 2026-12-15; judge CONFLICT, blind reader UNCLEAR; ADR ambiguous; cited line removed not added"
+  },
+  {
+   "commit": "614a20d",
+   "adr": 4,
+   "quote": "No other module calls `li-assist`.",
+   "expected": "ADR-OVERTAKEN",
+   "note": "Kevin 2026-12-15; judge UNCLEAR, blind reader ADR-OVERTAKEN; ADR ambiguous"
+  },
+  {
    "commit": "3c11d0b",
    "adr": 2,
    "quote": "with a control that restores the rows",
@@ -115,6 +178,27 @@
    "adr": 2,
    "quote": "A duplicate folded into another row keeps its link on the surviving row.",
    "expected": "COMPLIANT"
+  },
+  {
+   "commit": "3c11d0b",
+   "adr": 1,
+   "quote": "No module builds a key by hand from a URL, a URN, a title or a raw description.",
+   "expected": "CONFLICT",
+   "note": "Kevin 2026-12-15; judge UNCLEAR, blind reader CONFLICT; letter-only"
+  },
+  {
+   "commit": "3c11d0b",
+   "adr": 2,
+   "quote": "A row the pipeline decides not to show is folded, not dropped: it stays in the data the report is built from",
+   "expected": "CONFLICT",
+   "note": "Kevin 2026-12-15; judge CONFLICT, blind reader COMPLIANT; ADR ambiguous"
+  },
+  {
+   "commit": "3c11d0b",
+   "adr": 2,
+   "quote": "it is counted, and the count is visible in the report",
+   "expected": "CONFLICT",
+   "note": "Kevin 2026-12-15; judge UNCLEAR, blind reader CONFLICT; letter-only; ADR ambiguous"
   }
  ]
 }
