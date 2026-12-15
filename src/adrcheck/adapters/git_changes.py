@@ -16,6 +16,18 @@ STAGED = "STAGED"  # the ref name a pre-commit run uses for the index; its paren
 _PROSE = (".md", ".markdown", ".txt", ".rst", ".html", ".htm", ".pdf", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".lock")
 
 
+def is_test_path(path: str) -> bool:
+    """A file under a tests/ or test/ directory, or named test_*.py, *_test.py or conftest.py."""
+    parts = path.split("/")
+    name = parts[-1]
+    return (
+        any(d in ("tests", "test") for d in parts[:-1])
+        or name.startswith("test_")
+        or name.endswith("_test.py")
+        or name == "conftest.py"
+    )
+
+
 def strip_python_prose(source: str) -> str:
     """Blank out comments and standalone string statements (docstrings) so a mention is not a presence.
 
@@ -158,13 +170,15 @@ class GitRepo:
         return None if code is None else needle in code
 
     def occurrences(self, ref: str, needle: str) -> int | None:
-        """Whole-identifier count over file contents only. The path listing is in `_code_text` for `contains()`,
-        so an ADR may name a module, but a module named after its function is not a call of that function."""
+        """Whole-identifier count over non-test file contents. The path listing is in `_code_text` for `contains()`,
+        so an ADR may name a module, but a module named after its function is not a call of that function.
+        A qualified call `module.name(...)` is a reference (job-search 614a20d counted one of nine); a test file
+        is not a caller, because a test exercising a function does not make it live in the product."""
         files = self._code_files(ref)
         if files is None:
             return None
-        pattern = re.compile(rf"(?<![\w.]){re.escape(needle)}(?!\w)")
-        return sum(len(pattern.findall(text)) for text in files.values())
+        pattern = re.compile(rf"(?<!\w){re.escape(needle)}(?!\w)")
+        return sum(len(pattern.findall(text)) for path, text in files.items() if not is_test_path(path))
 
 
 class GitChanges(GitRepo):

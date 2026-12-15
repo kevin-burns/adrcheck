@@ -59,7 +59,8 @@ attention. Three probes against the parent commit establish this:
 - an anchor the obligation mandates was already absent;
 - the cited line already existed elsewhere in the code;
 - the cited line removes a name that nothing but its own definition referenced, so the change deletes
-  dead code.
+  dead code. A qualified call (`module.name(...)`) counts as a reference; a call from a test file does not,
+  because a test exercising a function does not make it live in the product.
 
 The note says which. ADR-OVERTAKEN never fails a build. The first two probes apply only to a CONFLICT. The
 third also settles an UNCLEAR about a removed line, because a judge that sees only the diff cannot know

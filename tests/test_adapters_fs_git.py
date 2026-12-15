@@ -165,6 +165,36 @@ def test_occurrences_counts_whole_identifiers_in_code_so_a_definition_alone_is_o
     assert r.occurrences("no-such-ref", "fetch") is None
 
 
+def test_occurrences_counts_a_qualified_call_so_module_dot_name_is_a_reference(tmp_path: Path):
+    """job-search 614a20d: import_rows() was called eight times as linkedin.import_rows(...) and the probe counted
+    one, the def, because a dot before the name was excluded. An attribute access is how a module function
+    is usually called; it is a reference. Kevin 2026-12-15."""
+    repo = make_repo(tmp_path)
+    (repo / "lib.py").write_text("def import_rows(rows):\n    return rows\n")
+    (repo / "b.py").write_text("import lib\nrows = lib.import_rows([])\nfetch = lib.import_rows\n")
+    git(repo, "add", ".")
+    git(repo, "commit", "-q", "-m", "third")
+    assert GitRepo(repo).occurrences("HEAD", "import_rows") == 3
+
+
+def test_occurrences_ignores_test_files_so_a_function_only_its_tests_call_is_dead(tmp_path: Path):
+    """The same commit's only callers sat in enrich/tests/test_linkedin.py. A test exercising a function does not
+    make it live in the product, so ADR-7's dead-removal probe reads code, not tests. Kevin 2026-12-15."""
+    repo = make_repo(tmp_path)
+    (repo / "lib.py").write_text("def import_rows(rows):\n    return rows\n")
+    (repo / "tests").mkdir()
+    (repo / "tests" / "test_lib.py").write_text("import lib\n\ndef test_it():\n    assert lib.import_rows([]) == []\n")
+    (repo / "test_lib_root.py").write_text("import lib\nlib.import_rows([])\n")
+    (repo / "conftest.py").write_text("import lib\nlib.import_rows([])\n")
+    git(repo, "add", ".")
+    git(repo, "commit", "-q", "-m", "third")
+    r = GitRepo(repo)
+    assert r.occurrences("HEAD", "import_rows") == 1  # the def; three test files are not callers
+    assert (
+        r.contains("HEAD", "import_rows") is True
+    )  # presence still sees every file; only the caller count skips tests
+
+
 def test_adrs_at_reads_the_adr_directory_as_it_stood_at_a_ref(tmp_path: Path):
     from adrcheck.adapters.markdown_adr_source import adrs_at
 
